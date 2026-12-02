@@ -7,9 +7,11 @@
 <title>קלימרו קייטרינג</title>
 <meta name="description" content="קלימרו קייטרינג: פיצה, המבורגר אנטריקוט ושניצל בחלה שמוכנים מול האורחים, לאירועים של עד 120 אורחים מחיפה ועד אשקלון.">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" href="video/hero-wide.jpg" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="video/hero-tall.jpg" media="(max-aspect-ratio: 1/1)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=IBM+Plex+Sans+Hebrew:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=IBM+Plex+Sans+Hebrew:wght@300;400&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · shape: kept · genre: atmospheric · theme: brand · redesign: polish
  * paper: oklch(0.17 0.01 60) · accent: oklch(0.71 0.08 75) · display: Bellefair · body: IBM Plex Sans Hebrew · hero: Poster (centred over the food film) · nav: kept · footer: kept · signature: the food film behind the opening line
@@ -43,7 +45,7 @@ header.solid{background:var(--ink)}
 .menu a{opacity:.78;transition:opacity .25s;padding-block:12px}.menu a:hover{opacity:1}
 .wa-link{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--brass);color:var(--brass2);padding:8px 20px;font-size:15px;font-weight:400;transition:background .25s,color .25s}
 .wa-link:hover{background:var(--brass);color:var(--ink)}.wa-link svg{width:17px;height:17px}
-@media(max-width:760px){.menu{display:none}.bar{justify-content:space-between}}
+@media(max-width:1000px){.menu{display:none}.bar{justify-content:space-between}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 32px;font-size:17px;font-weight:400;transition:background .3s var(--ease),color .3s,border-color .3s}
 .btn svg{width:19px;height:19px}
@@ -58,9 +60,9 @@ button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at center,var(--ink-a72),var(--ink-a35) 70%),linear-gradient(180deg,var(--ink-a55),transparent 22%,transparent 75%,var(--ink))}
 .hero-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:28px;padding:120px max(5vw,20px) 96px;max-width:1240px;will-change:transform,opacity}
+.hero-logo{width:clamp(150px,15vw,240px);height:auto;filter:drop-shadow(0 4px 24px var(--black-a60))}
 .hero h1{font-size:clamp(34px,5.6vw,96px);line-height:1.02;text-shadow:0 2px 30px var(--black-a45)}
 @media(min-width:600px){.hero h1{white-space:nowrap}}
-.hero .sub{font-size:clamp(18px,1.6vw,21px);max-width:36em;text-shadow:0 1px 16px var(--black-a60)}
 .cue{position:absolute;bottom:28px;left:50%;z-index:1;width:1px;height:48px;background:linear-gradient(var(--ivory),transparent);opacity:.6;animation:cue 2.4s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -69,15 +71,14 @@ button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 
 /* manifesto */
-#manifesto{height:220vh;background:var(--ink)}
+#manifesto{height:260vh;background:var(--ink)}
 #manifesto .pin{display:grid;place-items:center}
 #manifesto .pin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.5;will-change:transform}
 #manifesto .pin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at center,var(--ink-a55),var(--ink-a92) 85%),linear-gradient(180deg,var(--ink),transparent 18%,transparent 82%,var(--ink))}
 .about{position:relative;z-index:1;max-width:1040px;padding-inline:max(5vw,20px);text-align:center;display:grid;gap:clamp(32px,5vh,56px);justify-items:center}
-.about-p{font-size:clamp(18px,1.5vw,21px);line-height:1.8;color:var(--ivory2);max-width:40em;transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.js .about-p{opacity:0;transform:translateY(24px)}.js .about-p.on{opacity:1;transform:none}
-.mani{font-family:var(--font-display);font-size:clamp(40px,6vw,100px);line-height:1.12;text-align:center}
+.mani{font-family:var(--font-display);font-size:clamp(30px,4.2vw,68px);max-width:20em;margin-inline:auto;line-height:1.12;text-align:center}
 .mani .ln{display:block}
+.mani .ln.gold{margin-top:.5em}
 .mani .ln>span{display:inline-block;opacity:.1;transform:translateY(.15em);transition:opacity .6s var(--ease),transform .7s var(--ease),color .6s}
 .mani .ln>span.on{opacity:1;transform:none}
 .mani .ln.gold>span.on{color:var(--brass2)}
@@ -88,7 +89,6 @@ button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}
 .frame video.on{opacity:1}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-a20),var(--ink-a00) 40%,var(--ink-a80))}
-.caps{position:absolute;inset:auto 0 0;z-index:2;padding:0 max(5vw,20px) clamp(48px,8vh,96px)}
 .cap{position:absolute;inset:auto max(5vw,20px) clamp(48px,8vh,96px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .cap{opacity:0;transform:translateY(40px)}
 .js .cap.on{opacity:1;transform:none}
@@ -103,11 +103,11 @@ button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 /* story */
 .story{padding-block:clamp(96px,12vw,160px);background:var(--ink)}
 .story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--col-gap);align-items:center}
-.story-img{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--ink2)}
-.story-img img{width:100%;height:100%;object-fit:cover}
+.story-img{margin:0;justify-self:center;aspect-ratio:9/16;height:min(78svh,760px);width:auto;max-width:100%;overflow:hidden;background:var(--ink2)}
+.story-img video{width:100%;height:100%;object-fit:cover}
 .story-text h2{font-size:clamp(40px,4.8vw,80px);overflow-wrap:break-word;min-width:0}
 .story-text p{margin-top:32px;font-family:var(--font-display);font-size:clamp(22px,1.9vw,30px);line-height:1.55;color:var(--ivory2);max-width:26em}
-@media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}.story-img{aspect-ratio:4/3}}
+@media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}.story-img{height:min(72svh,620px)}}
 
 /* dishes: pinned, sliding sideways, over the contact section's film */
 #dishes{position:relative;background:var(--ink);color:var(--ivory)}
@@ -130,13 +130,12 @@ button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 /* gallery */
 .gallery{padding:clamp(96px,12vw,168px) 0 clamp(60px,8vw,120px)}
 .gallery h2{font-size:clamp(64px,11vw,180px);font-weight:400;line-height:.9}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);margin-top:clamp(40px,6vw,80px)}
-.col{display:grid;gap:clamp(8px,1.4vw,20px);align-content:start;will-change:transform}
-.col:nth-child(2){margin-top:clamp(60px,10vw,160px)}
-.col button{padding:0;border:0;background:var(--ink2);overflow:hidden;cursor:zoom-in;display:block}
-.col img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.col button{color:var(--ivory);box-shadow:0 0 0 1px transparent;transition:box-shadow .3s}.col button:hover{box-shadow:0 0 0 1px var(--brass)}
-@media(max-width:600px){.cols{grid-template-columns:1fr 1fr}.col:nth-child(3){display:none}}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,24vh,280px);gap:clamp(8px,1.2vw,16px);margin-top:clamp(40px,6vw,80px)}
+.cols button{padding:0;border:0;background:var(--ink2);overflow:hidden;cursor:zoom-in;display:block;color:var(--ivory);box-shadow:0 0 0 1px transparent;transition:box-shadow .3s}
+.cols button:hover{box-shadow:0 0 0 1px var(--brass)}
+.cols button:first-child{grid-column:span 2;grid-row:span 2}
+.cols img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(140px,42vw,240px)}.cols button:first-child{grid-row:span 1}}
 .lb{position:fixed;inset:0;z-index:50;background:var(--deep-a96);display:none;align-items:center;justify-content:center;padding:24px}
 .lb.open{display:flex}.lb img{max-height:88vh;max-width:min(92vw,1100px)}
 .lb button{position:absolute;width:52px;height:52px;border:1px solid var(--line);background:none;color:var(--ivory);font-size:26px;cursor:pointer}
@@ -179,6 +178,7 @@ button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 .social a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--line);color:var(--ivory);direction:ltr;transition:border-color .25s,color .25s}
 .social a:hover{border-color:var(--brass2);color:var(--brass2)}.social svg{width:19px;height:19px}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:15px}
+.foot-logo{width:96px;height:auto}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
 .credit a{color:var(--ivory2);border-bottom:1px solid var(--brass);padding-bottom:0px;transition:color .25s}.credit a:hover{color:var(--brass2)}
 .wa-float{position:fixed;bottom:22px;left:22px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--brass);color:var(--ink);display:grid;place-items:center;box-shadow:0 12px 32px var(--black-a45);transition:opacity .4s,transform .4s var(--ease);}
@@ -190,6 +190,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .js .rv.in{opacity:1;transform:none}
 .hero-text>*{animation:up 1.2s var(--ease) both}.hero-text>:nth-child(2){animation-delay:.15s}.hero-text>:nth-child(3){animation-delay:.3s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
+
+/* large screens: wider content and type that keeps growing */
+@media(min-width:1800px){
+ body{font-size:20px}
+ .wrap{max-width:1600px}
+ .bar{height:84px}.wordmark{font-size:26px}.menu{font-size:18px;gap:40px}.wa-link{font-size:17px;padding:12px 24px}
+ .btn{min-height:64px;padding:0 40px;font-size:20px}
+ .hero h1{font-size:5.4vw}.hero-logo{width:min(15vw,320px)}.foot-logo{width:120px}.hero-text{max-width:1800px}
+ .mani{font-size:3.6vw}.about{max-width:1760px}
+ .cap h2{font-size:7.4vw}.cap p{font-size:22px}
+ .story-img{height:min(80svh,1040px)}
+ .story-text h2{font-size:4.4vw}.story-text p{font-size:1.7vw}
+ .d-head h2{font-size:4.4vw}.d-head p{font-size:20px}
+ .dish{width:min(70vw,calc((100svh - 340px) * .8 + 520px));height:min(64svh,900px)}.dish h3{font-size:6vw}.dish p{font-size:20px}
+ .gallery h2{font-size:9vw}
+ .cols{grid-auto-rows:min(24vh,420px)}
+ .notes h2{font-size:4.2vw}.qa summary{font-size:2vw;padding:36px 0}.qa summary i{width:48px;height:48px}.qa .a p{font-size:22px}
+ .contact h2{font-size:5.6vw}.contact p{font-size:24px}
+ .social{font-size:18px}.social a{min-height:56px;padding:0 24px}
+ footer{font-size:17px}
+}
+@media(min-width:2300px){
+ body{font-size:22px}
+ .wrap{max-width:2000px}
+ .about{max-width:2100px}
+ .qa summary{font-size:1.8vw}.qa .a p{font-size:26px}
+ .contact p,.d-head p,.dish p{font-size:24px}
+}
 
 /* reduced motion: no pinning, everything readable in place */
 @media(prefers-reduced-motion:reduce){
@@ -220,8 +248,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <section class="hero" id="hero">
  <video id="heroVid" poster="video/hero-wide.jpg" autoplay muted loop playsinline aria-label="פיצה, המבורגרים ושניצל בחלה מוכנים בעמדה של קלימרו"></video>
  <div class="hero-text" id="heroText">
+  <img class="hero-logo" src="img/logo.png" alt="קלימרו קייטרינג, אירועי שף" width="315" height="304">
   <h1>להפוך כל אירוע לבלתי נשכח</h1>
-  <p class="sub">הקייטרינג שלנו יהפוך את האירוע שלכם לחוויה קולינרית ייחודית. אנו מספקים ליווי קולינרי לכל אורך האירוע. אתם, נשאר לכם רק לחגוג.</p>
   <div class="ctas">
    <a class="btn fill" href="https://wa.me/972502287056" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>לתיאום בוואטסאפ</a>
    <a class="btn line" href="tel:+972502287056"><span class="num">050-228-7056</span></a>
@@ -231,9 +259,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </section>
 
 <section class="scene" id="manifesto" aria-label="מי אנחנו">
- <div class="pin"><img id="maniImg" src="img/k5343.jpg" alt="" aria-hidden="true">
+ <div class="pin"><img id="maniImg" src="img/k5343.jpg" width="934" height="1400" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <div class="about">
-   <p class="mani" id="mani"><span class="ln"><span>המטרה</span> <span>שלנו</span> <span>פשוטה:</span></span><span class="ln gold"><span>שתוכלו</span> <span>להיות</span> <span>אורחים</span> <span>באירוע</span> <span>שלכם</span> <span>וליהנות</span> <span>ממנו</span> <span>בראש</span> <span>שקט.</span></span></p>
+   <p class="mani" id="mani"><span class="ln"><span>הקייטרינג</span> <span>שלנו</span> <span>יהפוך</span> <span>את</span> <span>האירוע</span> <span>שלכם</span> <span>לחוויה</span> <span>קולינרית</span> <span>ייחודית.</span> <span>אנו</span> <span>מספקים</span> <span>ליווי</span> <span>קולינרי</span> <span>לכל</span> <span>אורך</span> <span>האירוע.</span></span><span class="ln gold"><span>אתם,</span> <span>נשאר</span> <span>לכם</span> <span>רק</span> <span>לחגוג.</span></span></p>
   </div>
  </div>
 </section>
@@ -242,9 +270,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
  <div class="pin">
   <div class="film-intro" id="filmIntro"><h2>ככה זה נראה בעמדה</h2></div>
   <div class="frame" id="frame">
-   <video src="video/ch1.mp4" poster="video/ch1.jpg" muted loop playsinline preload="none" class="on" aria-hidden="true"></video>
-   <video src="video/ch2.mp4" poster="video/ch2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-   <video src="video/ch3.mp4" poster="video/ch3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+   <video src="video/ch1.mp4" poster="video/ch1.jpg" muted loop playsinline preload="metadata" class="on" aria-hidden="true"></video>
+   <video src="video/ch2.mp4" poster="video/ch2.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+   <video src="video/ch3.mp4" poster="video/ch3.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
   </div>
   <div class="cap on"><h2>הבצק נפתח ליד השולחן.</h2><p>בצק שאנחנו מכינים בעצמנו, טרי, ומשם ישר לתנור.</p></div>
   <div class="cap" aria-hidden="true"><h2>הקציצה עולה כשמבקשים.</h2><p>קציצות אנטריקוט, על הפלנצ'ה, בזמן אמת.</p></div>
@@ -255,7 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <section class="story" id="about">
  <div class="wrap">
-  <figure class="story-img rv"><img src="img/k5313.jpg" alt="פתיחת בצק פיצה מול הים בשקיעה" width="934" height="1400" loading="lazy" decoding="async"></figure>
+  <figure class="story-img rv"><video id="sVid" src="video/mahmoud.mp4" poster="video/mahmoud.jpg" muted loop playsinline preload="metadata" aria-label="מחמוד מעשר זורק בצק פיצה באוויר מול הים בשקיעה"></video></figure>
   <div class="story-text rv">
    <h2>מתוך אהבה אמיתית לאוכל</h2>
    <p>קייטרינג קלימרו הוקם על ידי מחמוד מעשר, מתוך אהבה אמיתית לאוכל, לאנשים ולרגעים שמחברים ביניהם. עם ניסיון של שנים בתחום המזון, צוות מקצועי ומטבח שפועל מתוך שמחה, דיוק ואכפתיות, אנחנו יוצרים חוויות אירוח שמרגישות עשירות, טריות ואישיות.</p>
@@ -267,10 +295,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   <video id="dVid" poster="video/hero-wide.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="d-head"><h2>קונספט אחד, או כמה.</h2><p>בוחרים מנה אחת לכל הערב, או משלבים כמה באותו אירוע.</p></div>
   <div class="track" id="track">
-   <article class="dish"><figure><img src="img/k5336.jpg" alt="פיצות טריות על שולחן עץ" width="934" height="1400" loading="lazy" decoding="async"></figure><div><h3>פיצה<small>בצק שלנו, טרי</small></h3><p>את הבצק אנחנו מכינים בעצמנו. הוא נפתח ביד ונכנס לתנור מול האורחים.</p></div></article>
-   <article class="dish"><figure><img src="img/burger.jpg" alt="המבורגרים מוכנים על מעמד" width="1050" height="1400" loading="lazy" decoding="async"></figure><div><h3>המבורגר<small>קציצות אנטריקוט</small></h3><p>קציצות אנטריקוט שעולות על הפלנצ'ה כשמבקשים, וההרכבה מול האורחים.</p></div></article>
-   <article class="dish"><figure><img src="img/k5338.jpg" alt="שניצל בחלה על מעמד" width="934" height="1400" loading="lazy" decoding="async"></figure><div><h3>שניצל בחלה<small>חזה עוף</small></h3><p>שניצל מחזה עוף, חם בתוך חלה, ישר מהעמדה.</p></div></article>
-   <article class="dish"><figure><img src="img/k5366.jpg" alt="מנות פתיחה" width="934" height="1400" loading="lazy" decoding="async"></figure><div><h3>פתיחה וסלטים<small>לפי הטעם שלכם</small></h3><p>מסלטים ועד מטוגנים. את ההרכב מתאימים יחד איתכם.</p></div></article>
+   <article class="dish"><figure><img src="img/sm/k5336.jpg" srcset="img/sm/k5336.jpg 720w, img/k5336.jpg 934w" sizes="(max-width:700px) 80vw, 36vw" width="934" height="1400" alt="פיצות טריות על שולחן עץ" loading="lazy" decoding="async"></figure><div><h3>פיצה<small>בצק שלנו, טרי</small></h3><p>את הבצק אנחנו מכינים בעצמנו. הוא נפתח ביד ונכנס לתנור מול האורחים.</p></div></article>
+   <article class="dish"><figure><img src="img/sm/burger.jpg" srcset="img/sm/burger.jpg 720w, img/burger.jpg 1050w" sizes="(max-width:700px) 80vw, 36vw" width="1050" height="1400" alt="המבורגרים מוכנים על מעמד" loading="lazy" decoding="async"></figure><div><h3>המבורגר<small>קציצות אנטריקוט</small></h3><p>קציצות אנטריקוט שעולות על הפלנצ'ה כשמבקשים, וההרכבה מול האורחים.</p></div></article>
+   <article class="dish"><figure><img src="img/sm/k5338.jpg" srcset="img/sm/k5338.jpg 720w, img/k5338.jpg 934w" sizes="(max-width:700px) 80vw, 36vw" width="934" height="1400" alt="שניצל בחלה על מעמד" loading="lazy" decoding="async"></figure><div><h3>שניצל בחלה<small>חזה עוף</small></h3><p>שניצל מחזה עוף, חם בתוך חלה, ישר מהעמדה.</p></div></article>
+   <article class="dish"><figure><img src="img/sm/k5366.jpg" srcset="img/sm/k5366.jpg 720w, img/k5366.jpg 934w" sizes="(max-width:700px) 80vw, 36vw" width="934" height="1400" alt="מנות פתיחה" loading="lazy" decoding="async"></figure><div><h3>פתיחה וסלטים<small>לפי הטעם שלכם</small></h3><p>מסלטים ועד מטוגנים. את ההרכב מתאימים יחד איתכם.</p></div></article>
   </div>
  </div>
 </section>
@@ -300,7 +328,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </section>
 
 <section class="contact" id="contact">
- <video poster="video/hero-tall.jpg" muted loop playsinline preload="none" id="cVid" aria-hidden="true"></video>
+ <video src="video/hero-tall.mp4" poster="video/hero-tall.jpg" muted loop playsinline preload="none" id="cVid" aria-hidden="true"></video>
  <div class="wrap">
   <h2 class="rv">מעוניינים לתכנן אירוע מוצלח וטעים?</h2>
   <p class="rv">נשמח להתאים עבורכם קייטרינג בדיוק לפי הצרכים שלכם. ליצירת קשר התקשרו או שלחו הודעה בוואטסאפ:</p>
@@ -315,11 +343,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span class="wordmark" style="font-size:16px">KALIMERO</span><span>קלימרו קייטרינג · <span class="num">050-228-7056</span></span><span class="credit">עיצוב ופיתוח: <a href="https://sundos-gutty-portfolio.netlify.app/" target="_blank" rel="noopener">סונדוס גוטי</a></span></div></footer>
+<footer><div class="wrap"><img class="foot-logo" src="img/logo.png" alt="קלימרו קייטרינג" width="315" height="304" loading="lazy"><span>קלימרו קייטרינג · <span class="num">050-228-7056</span></span><span class="credit">עיצוב ופיתוח: <a href="https://sundos-gutty-portfolio.netlify.app/" target="_blank" rel="noopener">סונדוס גוטי</a></span></div></footer>
 <a class="wa-float" id="waf" href="https://wa.me/972502287056" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת" aria-hidden="true">
  <button class="x" id="lbx" aria-label="סגירה"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button class="pv" id="lbp" aria-label="התמונה הקודמת"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
- <img id="lbi" src="img/k5313.jpg" alt=""><button class="nx" id="lbn" aria-label="התמונה הבאה"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+ <img id="lbi" src="img/sm/k5313.jpg" alt="" decoding="async"><button class="nx" id="lbn" aria-label="התמונה הבאה"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 </div>
 
 <script>
@@ -329,18 +357,17 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
 // hero video per screen shape
-const hv=$('heroVid'),wide=matchMedia('(min-aspect-ratio: 1/1)'),bgVideos=[$('dVid'),$('cVid')];
-const pickVid=()=>{const k=wide.matches?'wide':'tall',src=`video/hero-${k}.mp4`;if(hv.dataset.k!==k){hv.dataset.k=k;hv.poster=`video/hero-${k}.jpg`;hv.src=src;hv.play().catch(()=>{})}bgVideos.forEach(v=>{v.poster=`video/hero-${k}.jpg`;v.dataset.src=src;if(v.dataset.loaded){v.src=src;v.play().catch(()=>{})}})};
+const hv=$('heroVid'),wide=matchMedia('(min-aspect-ratio: 1/1)');
+const pickVid=()=>{const k=wide.matches?'wide':'tall';if(hv.dataset.k===k)return;hv.dataset.k=k;hv.poster=`video/hero-${k}.jpg`;hv.src=`video/hero-${k}.mp4`;hv.play().catch(()=>{})};
 pickVid();wide.addEventListener('change',pickVid);
+{const k=wide.matches?'wide':'tall';for(const v of [$('cVid'),$('dVid')]){v.poster=`video/hero-${k}.jpg`;v.src=`video/hero-${k}.mp4`}}
 
 // manifesto words
 const words=[...$('mani').querySelectorAll('.ln>span')],maniImg=$('maniImg');
 
 // gallery
 const pics=[["5313","פתיחת בצק פיצה מול הים בשקיעה"],["5303","פיצות עם בזיליקום על נייר זהב"],["5364","כריכים על מעמד"],["5286","בצק פיצה באוויר"],["5271","פיזור גבינה על פיצה"],["5370","הכנת ירקות טריים בעמדה"],["5334","פיצות על שולחן עץ"],["5277","פיצה נכנסת לתנור"],["5345","הצוות בעבודה מול הים"]];
-const cols=[[],[],[]];pics.forEach((p,i)=>cols[i%3].push(`<button data-i="${i}" aria-label="הגדלת תמונה: ${p[1]}"><img src="img/k${p[0]}.jpg" alt="${p[1]}" width="934" height="1400" loading="lazy" decoding="async"></button>`));
-$('cols').innerHTML=cols.map(c=>`<div class="col">${c.join('')}</div>`).join('');
-const colEls=[...document.querySelectorAll('.col')];
+$('cols').innerHTML=pics.map((p,i)=>`<button data-i="${i}" aria-label="הגדלת תמונה: ${p[1]}"><img src="img/sm/k${p[0]}.jpg" srcset="img/sm/k${p[0]}.jpg 720w, img/k${p[0]}.jpg 934w" sizes="${i?"(max-width:700px) 50vw, 25vw":"(max-width:700px) 100vw, 50vw"}" width="934" height="1400" alt="${p[1]}" loading="lazy" decoding="async"></button>`).join('');
 const lb=$('lb'),lbi=$('lbi');let cur=0,lbOpener=null;
 const show=i=>{cur=(i+pics.length)%pics.length;lbi.src=`img/k${pics[cur][0]}.jpg`;lbi.alt=pics[cur][1]};
 $('cols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lbOpener=b;show(+b.dataset.i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');$('lbx').focus()});
@@ -361,46 +388,58 @@ qs.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventD
 const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
 
-const prog=(el)=>{const r=el.getBoundingClientRect();return clamp(-r.top/(el.offsetHeight-innerHeight))};
+// play videos only when visible
+const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;en.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.05});
+document.querySelectorAll('#cVid,#dVid,#sVid').forEach(v=>vio.observe(v));
+
 const hdr=$('hdr'),waf=$('waf'),bar=$('prog'),heroText=$('heroText'),frame=$('frame'),fvids=[...frame.querySelectorAll('video')],caps=[...document.querySelectorAll('.cap')],dots=[...document.querySelectorAll('.dots i')],intro=$('filmIntro');
-const dishes=$('dishes'),track=$('track'),dImgs=[...track.querySelectorAll('img')],gallery=$('gallery');
-const sizeDishes=()=>{if(reduce)return;const dist=Math.max(0,track.scrollWidth-innerWidth);dishes.style.height=`calc(100svh + ${dist}px)`};
-let chapter=0,filmVisible=false;
+const mani=$('manifesto'),film=$('film'),dishes=$('dishes'),track=$('track'),dImgs=[...track.querySelectorAll('img')];
+// layout is measured on load and resize only, never inside the scroll frame
+let vh=innerHeight,docH=1,M={},F={},D={},trackDist=0;
+const box=el=>({top:el.getBoundingClientRect().top+scrollY,h:el.offsetHeight});
+const measure=()=>{
+ vh=innerHeight;
+ if(!reduce){trackDist=Math.max(0,track.scrollWidth-innerWidth);dishes.style.height=`calc(100svh + ${trackDist}px)`}
+ M=box(mani);F=box(film);D=box(dishes);docH=document.documentElement.scrollHeight-vh;
+};
+const prog=(b,y)=>clamp((y-b.top)/Math.max(1,b.h-vh));
+const near=(b,y)=>y+vh>b.top&&y<b.top+b.h;
+let chapter=0,lit=-1,capsShown=null,heroDone=false,filmVisible=false;
 const syncFilmPlayback=()=>fvids.forEach((v,i)=>i===chapter&&filmVisible?v.play().catch(()=>{}):v.pause());
-const vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.target===$('film')){filmVisible=en.isIntersecting;syncFilmPlayback();return}const v=en.target;if(en.isIntersecting){if(!v.dataset.loaded){v.src=v.dataset.src;v.dataset.loaded='true'}v.play().catch(()=>{})}else v.pause()}),{rootMargin:'25% 0px',threshold:.01});
-vio.observe($('film'));bgVideos.forEach(v=>vio.observe(v));
+const filmVio=new IntersectionObserver(es=>es.forEach(en=>{filmVisible=en.isIntersecting;syncFilmPlayback()}),{threshold:.05});
+filmVio.observe(film);
 
 const frameFn=()=>{
- const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
- bar.style.transform=`scaleX(${H>0?y/H:0})`;
- hdr.classList.toggle('solid',y>40);waf.classList.toggle('show',y>innerHeight*.8);
+ const y=scrollY;
+ bar.style.transform=`scaleX(${docH>0?y/docH:0})`;
+ hdr.classList.toggle('solid',y>40);waf.classList.toggle('show',y>vh*.8);
  if(reduce)return;
- // hero parallax
- const hp=clamp(y/innerHeight);heroText.style.transform=`translateY(${hp*-120}px) scale(${1-hp*.08})`;heroText.style.opacity=1-hp*1.3;hv.style.transform=`scale(${1+hp*.15})`;
- // manifesto
- const mp=prog($('manifesto')),n=Math.floor(clamp(mp/.8)*words.length+.3);maniImg.style.transform=`scale(${1.12-mp*.12})`;
- words.forEach((w,i)=>w.classList.toggle('on',i<n));
- // film: window opens over first 28%, then 3 chapters
- const fp=prog($('film')),open=clamp(fp/.28),e=1-Math.pow(1-open,3);
- const iy=(1-e)*22,ix=(1-e)*(innerWidth>innerHeight?34:14),rr=(1-e)*24;
- frame.style.clipPath=`inset(${iy}% ${ix}% ${iy}% ${ix}% round ${rr}px)`;
- intro.style.opacity=1-open*3;
- const ch=Math.min(2,Math.floor(clamp((fp-.28)/.72)*3));
- if(ch!==chapter){chapter=ch;fvids.forEach((v,i)=>v.classList.toggle('on',i===ch));caps.forEach((c,i)=>{c.classList.toggle('on',i===ch);c.setAttribute('aria-hidden',i===ch?'false':'true')});dots.forEach((d,i)=>d.classList.toggle('on',i===ch));syncFilmPlayback()}
- caps.forEach(c=>c.style.visibility=open>.85?'visible':'hidden');
+ // hero: drift and fade while it is on screen
+ if(y<vh){const hp=y/vh;heroText.style.transform=`translateY(${hp*-120}px) scale(${1-hp*.08})`;heroText.style.opacity=1-hp*1.3;hv.style.transform=`scale(${1+hp*.15})`;heroDone=false}
+ else if(!heroDone){heroText.style.opacity=0;heroDone=true}
+ // second section: words light up in order
+ if(near(M,y)){const mp=prog(M,y),n=Math.floor(clamp(mp/.8)*words.length+.3);maniImg.style.transform=`scale(${1.12-mp*.12})`;
+  if(n!==lit){lit=n;words.forEach((w,i)=>w.classList.toggle('on',i<n))}}
+ // film: the window opens over the first 28%, then three chapters
+ if(near(F,y)){const fp=prog(F,y),open=clamp(fp/.28),e=1-Math.pow(1-open,3);
+  const iy=(1-e)*22,ix=(1-e)*(innerWidth>vh?34:14),rr=(1-e)*24;
+  frame.style.clipPath=`inset(${iy}% ${ix}% ${iy}% ${ix}% round ${rr}px)`;
+  intro.style.opacity=1-open*3;
+  const ch=Math.min(2,Math.floor(clamp((fp-.28)/.72)*3));
+  if(ch!==chapter){chapter=ch;fvids.forEach((v,i)=>v.classList.toggle('on',i===ch));caps.forEach((c,i)=>{c.classList.toggle('on',i===ch);c.setAttribute('aria-hidden',i===ch?'false':'true')});dots.forEach((d,i)=>d.classList.toggle('on',i===ch));syncFilmPlayback()}
+  const show=open>.85;if(show!==capsShown){capsShown=show;caps.forEach(c=>c.style.visibility=show?'visible':'hidden')}}
  // dishes slide sideways (RTL: the track moves right)
- const dp=prog(dishes),dist=Math.max(0,track.scrollWidth-innerWidth);
- track.style.transform=`translateX(${dp*dist}px)`;
- dImgs.forEach((im,i)=>{im.style.transform=`scale(1.12) translateX(${(dp*4-i)*-24}px)`});
- // gallery columns at different speeds
- const gr=gallery.getBoundingClientRect(),gk=clamp((innerHeight-gr.top)/(innerHeight+gr.height));
- colEls.forEach((c,i)=>{c.style.transform=`translateY(${(gk-.5)*[60,-90,120][i]}px)`});
+ if(near(D,y)){const dp=prog(D,y);
+  track.style.transform=`translateX(${dp*trackDist}px)`;
+  dImgs.forEach((im,i)=>{im.style.transform=`scale(1.12) translateX(${(dp*4-i)*-24}px)`})}
 };
 let ticking=false;
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frameFn();ticking=false})}},{passive:true});
-addEventListener('resize',()=>{sizeDishes();frameFn()});
-addEventListener('load',()=>{sizeDishes();frameFn()});
-sizeDishes();frameFn();
+const tick=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frameFn();ticking=false})}};
+addEventListener('scroll',tick,{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{measure();frameFn()},120)});
+addEventListener('load',()=>{measure();frameFn()});
+if(document.fonts)document.fonts.ready.then(()=>{measure();frameFn()});
+measure();frameFn();
 }
 </script>
 </body>
